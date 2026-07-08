@@ -112,3 +112,19 @@ on-thesis in a one-liner but fall apart under evidence. Forcing a spread would m
 scores less honest, not more. Verified separately: all 15 analyses have zero dangling
 citations, and the dead-website candidate (careCycle) surfaced its gaps instead of
 hallucinating around them.
+
+## D11 — Evidence pollution caught in review: generic-name HN false positives (2026-07-08)
+
+**Decision:** Reviewing the committed run surfaced that the startup "Mesh" (accounting)
+had five HN "traction" stories that were actually about *mesh networking* (Bitchat, NYC
+Mesh, ESP radios). Tightened `is_match`: a single-word name now only counts on a title
+match if the title also signals the startup (YC mention or the "Show HN: Name"/"Launch
+HN: Name" convention); domain links still always count. Regression tests use the actual
+false positives. Deleted Mesh's polluted evidence, re-fetched, re-analyzed (traction
+honestly dropped to 3/15), re-rendered memos.
+
+**Why:** False evidence is worse than missing evidence — a memo citing a 795-point HN
+story that belongs to a different product is exactly the "claims with no traceable
+source" failure this pipeline exists to prevent. Precision over recall in evidence
+gathering. Side fix: `source` now caches the triage result too, so a surgical
+evidence repair can never silently re-pick the candidate set.

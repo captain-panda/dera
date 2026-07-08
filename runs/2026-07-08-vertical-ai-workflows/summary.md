@@ -1,6 +1,6 @@
 # Triage summary — vertical AI workflows
 
-Run `2026-07-08-vertical-ai-workflows` · YC batch winter-2025 · 15 analyzed of 167 in batch · generated 2026-07-08T09:22:44+00:00
+Run `2026-07-08-vertical-ai-workflows` · YC batch winter-2025 · 15 analyzed of 167 in batch · generated 2026-07-08T09:28:00+00:00
 
 | # | Startup | Call | Score | Confidence | One-liner |
 |---|---|---|---|---|---|
@@ -14,9 +14,9 @@ Run `2026-07-08-vertical-ai-workflows` · YC batch winter-2025 · 15 analyzed of
 | 8 | [Cardamon](memos/cardamon.md) | **WATCH** | 68/100 | medium | AI compliance co-pilot for regulated financial businesses |
 | 9 | [Cifrato](memos/cifrato.md) | **WATCH** | 65/100 | medium | AI Accountant for Accounting Firms |
 | 10 | [Trava](memos/trava.md) | **WATCH** | 64/100 | medium | AI agents for global trade compliance |
-| 11 | [Amby Health](memos/amby-health.md) | **WATCH** | 61/100 | low | AI Copilot for Ambulance Agencies (EMS) |
-| 12 | [Tergle](memos/tergle.md) | **WATCH** | 60/100 | medium | AI Agents for Audit |
-| 13 | [Mesh](memos/mesh-2.md) | **WATCH** | 60/100 | medium | Eliminating accrual spreadsheets for faster month-end |
+| 11 | [Mesh](memos/mesh-2.md) | **WATCH** | 62/100 | medium | Eliminating accrual spreadsheets for faster month-end |
+| 12 | [Amby Health](memos/amby-health.md) | **WATCH** | 61/100 | low | AI Copilot for Ambulance Agencies (EMS) |
+| 13 | [Tergle](memos/tergle.md) | **WATCH** | 60/100 | medium | AI Agents for Audit |
 | 14 | [OpenIntake](memos/openintake.md) | **WATCH** | 54/100 | low | The AI Front Door For Law Firms |
 | 15 | [Permitify](memos/permitify.md) | **WATCH** | 50/100 | medium | AI co-pilot for building plan review and building code compliance |
 

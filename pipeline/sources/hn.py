@@ -21,18 +21,26 @@ def website_domain(website: str) -> str:
 def is_match(hit: dict, name: str, domain: str) -> bool:
     """Keep a hit only if we're confident it's about this company.
 
-    Either the story title mentions the company name as a whole word, or the
-    story links to the company's own domain. Generic-word names ("Egress")
-    make substring matching too loose, hence the word boundary.
+    A link to the company's own domain always counts. A title mention counts
+    for multi-word names, but a single-word name ("Mesh") matches every story
+    about the concept, so it only counts when the title also signals it's about
+    the startup: a YC mention, or the Show HN/Launch HN naming convention
+    ("Launch HN: Mesh (YC W25) – ..."). Precision over recall: false evidence
+    is worse than missing evidence.
     """
-    title = hit.get("title") or ""
-    if re.search(rf"(?<![\w]){re.escape(name)}(?![\w])", title, flags=re.IGNORECASE):
-        return True
     if domain:
         hit_host = urlparse(hit.get("url") or "").netloc.lower().removeprefix("www.")
         if hit_host == domain or hit_host.endswith("." + domain):
             return True
-    return False
+    title = hit.get("title") or ""
+    if not re.search(rf"(?<![\w]){re.escape(name)}(?![\w])", title, flags=re.IGNORECASE):
+        return False
+    if len(name.split()) >= 2:
+        return True
+    return bool(
+        re.search(r"\bYC\b|Y Combinator", title, flags=re.IGNORECASE)
+        or re.match(rf"(Show|Launch) HN:\s*{re.escape(name)}(?![\w])", title, flags=re.IGNORECASE)
+    )
 
 
 def search(name: str, website: str) -> list[dict]:

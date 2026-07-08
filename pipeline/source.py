@@ -11,26 +11,32 @@ from pipeline.sources import yc
 def run(run_id: str, topic: str, batch: str, limit: int) -> None:
     print(f"[source] run={run_id} topic={topic!r} batch={batch} limit={limit}", file=sys.stderr)
 
-    companies = yc.fetch_batch(batch)
-    print(f"[source] fetched {len(companies)} companies from YC {batch}", file=sys.stderr)
+    if store.candidates_path(run_id).exists():
+        # Triage is cached like everything else: re-running source only fills in
+        # missing evidence, it never re-picks the candidate set.
+        candidates = load_candidates(run_id)
+        print(f"[source] candidates cached ({len(candidates)}), skipping triage", file=sys.stderr)
+    else:
+        companies = yc.fetch_batch(batch)
+        print(f"[source] fetched {len(companies)} companies from YC {batch}", file=sys.stderr)
 
-    candidates = yc.triage(companies, topic=topic, limit=limit)
-    print(f"[source] triage kept {len(candidates)}:", file=sys.stderr)
-    for c in candidates:
-        print(f"    {c.slug}: {c.triage_reason}", file=sys.stderr)
+        candidates = yc.triage(companies, topic=topic, limit=limit)
+        print(f"[source] triage kept {len(candidates)}:", file=sys.stderr)
+        for c in candidates:
+            print(f"    {c.slug}: {c.triage_reason}", file=sys.stderr)
 
-    store.write_json(store.candidates_path(run_id), candidates)
-    store.write_json(
-        store.run_dir(run_id) / "run_meta.json",
-        {
-            "run_id": run_id,
-            "topic": topic,
-            "batch": batch,
-            "limit": limit,
-            "sourced_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "batch_size": len(companies),
-        },
-    )
+        store.write_json(store.candidates_path(run_id), candidates)
+        store.write_json(
+            store.run_dir(run_id) / "run_meta.json",
+            {
+                "run_id": run_id,
+                "topic": topic,
+                "batch": batch,
+                "limit": limit,
+                "sourced_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "batch_size": len(companies),
+            },
+        )
 
     for i, candidate in enumerate(candidates, 1):
         # Evidence is cached per-slug: re-running source never re-fetches what exists.

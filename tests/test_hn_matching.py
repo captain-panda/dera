@@ -16,7 +16,17 @@ def test_domain_extraction():
 def test_name_must_match_as_whole_word():
     assert is_match(hit(title="Show HN: Egress – automate dental claims"), "Egress", "")
     assert not is_match(hit(title="Egressive traffic patterns in k8s"), "Egress", "")
-    assert is_match(hit(title="launching EGRESS today"), "Egress", "")  # case-insensitive
+    assert is_match(hit(title="SHOW HN: EGRESS today"), "Egress", "")  # case-insensitive
+
+
+def test_generic_single_word_names_need_startup_context():
+    # Real false positives from the first full run (D11): the accounting startup
+    # "Mesh" matched stories about mesh networking.
+    assert not is_match(hit(title="Bitchat – messaging over Bluetooth mesh networks"), "Mesh", "")
+    assert not is_match(hit(title="NYC Mesh – community-owned network"), "Mesh", "")
+    assert is_match(hit(title="Launch HN: Mesh (YC W25) – Accrual automation"), "Mesh", "")
+    assert is_match(hit(title="Show HN: Mesh – close your books faster"), "Mesh", "")
+    assert is_match(hit(title="Mesh is hiring (Y Combinator W25)"), "Mesh", "")
 
 
 def test_multiword_names():
