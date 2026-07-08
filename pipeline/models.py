@@ -74,6 +74,8 @@ class Analysis(BaseModel):
     risks: list[Risk]
     open_questions: list[str]
     scores: list[RubricScore]
+    verdict_rationale: str  # 2-3 sentences behind the call; the call itself is computed in code
+    mind_changers: list[str]  # the 2-3 things that would change the call
     confidence: Literal["low", "medium", "high"]
     data_gaps: list[str] = Field(default_factory=list)
 

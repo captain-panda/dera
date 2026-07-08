@@ -58,3 +58,30 @@ implemented in code.
 
 **Why:** Keeps calls consistent across startups and auditable — a reviewer can check the
 mapping in one place. An LLM asked directly for a verdict drifts with phrasing.
+
+## D6 — Triage only Active companies (2026-07-08, during stage 1)
+
+**Decision:** The triage pass filters to `status == "Active"` before ranking (165 of 167
+in W25; the others are Acquired/Inactive).
+
+**Why:** A seed fund can't invest in a company that's already been acquired or shut down.
+The exclusion is logged, not silent.
+
+## D7 — Structured output via `messages.parse()` not hand-rolled tool-use (2026-07-08, during stage 2)
+
+**Decision:** LLM calls use the Anthropic SDK's `messages.parse(output_format=PydanticModel)`
+instead of the tool-use JSON pattern originally planned.
+
+**Why:** Checked the current API reference before writing the wrapper (the SDK moved since
+my priors): `parse()` constrains decoding to the schema server-side and validates into a
+pydantic instance, which deletes a whole class of "model returned malformed JSON" handling.
+The SDK already retries 429/5xx; we keep one extra retry only for client-side validation.
+
+## D8 — Rationale is LLM prose; the verdict is code (2026-07-08, during stage 3)
+
+**Decision:** The analysis output includes `verdict_rationale` and `mind_changers`
+(evidence-cited, written by the model); the memo stage renders them verbatim but computes
+the PASS/WATCH/MEET call itself from score bands + the fatal-risk cap.
+
+**Why:** A partner needs prose that explains the number, but the number-to-call mapping
+must not drift per startup. Splitting authorship this way keeps both.
