@@ -8,8 +8,10 @@ RUNS_DIR = REPO_ROOT / "runs"
 PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 
 # Models: cheap+fast for the bulk triage pass, strong for per-startup analysis.
-TRIAGE_MODEL = "claude-haiku-4-5"
-ANALYSIS_MODEL = "claude-sonnet-5"
+TRIAGE_MODEL = "gpt-5-mini"
+TRIAGE_EFFORT = "low"
+ANALYSIS_MODEL = "gpt-5.1"
+ANALYSIS_EFFORT = "medium"
 
 HTTP_TIMEOUT = 20.0  # seconds, per fetch
 WEBSITE_TEXT_LIMIT = 8000  # chars of extracted page text kept per evidence item

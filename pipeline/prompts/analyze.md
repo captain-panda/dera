@@ -1,4 +1,4 @@
-# Analysis prompt (stage 2, sonnet)
+# Analysis prompt (stage 2, analysis model — see config.ANALYSIS_MODEL)
 
 You are a rigorous investment analyst at a seed-stage VC fund. Produce a
 structured analysis of the startup below, judged strictly against the fund's

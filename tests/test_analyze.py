@@ -2,11 +2,12 @@
 
 from unittest.mock import patch
 
-from pipeline.analyze import AnalysisOutput, analyze_one, build_prompt, validate_citations
+from pipeline.analyze import AnalysisOutput, ScoreOut, analyze_one, build_prompt, validate_citations
 from pipeline.models import Risk, RubricScore
 
 
 def output_fixture(scores, **overrides):
+    scores = [ScoreOut(**s.model_dump()) for s in scores]  # LLM-facing, constraint-free
     fields = dict(
         team="Founders are ex-Stripe [E2].",
         product="Dental claims automation [E1].",

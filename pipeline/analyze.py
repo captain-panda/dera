@@ -4,7 +4,7 @@ import re
 import sys
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from pipeline import config, llm, source, store
 from pipeline.config import REPO_ROOT, RUBRIC_MAX
@@ -16,6 +16,15 @@ SYSTEM = (
 )
 
 
+class ScoreOut(BaseModel):
+    """LLM-facing score: no Field constraints (strict structured-output mode rejects
+    unsupported schema keywords); range checks happen in validate_scores."""
+
+    dimension: Literal["wedge", "team", "why_now", "traction", "defensibility"]
+    score: int
+    rationale: str
+
+
 class AnalysisOutput(BaseModel):
     """What the LLM produces; slug/name/thesis_version are stamped on by code."""
 
@@ -24,9 +33,9 @@ class AnalysisOutput(BaseModel):
     market: str
     risks: list[Risk]
     open_questions: list[str]
-    scores: list[RubricScore]
+    scores: list[ScoreOut]
     verdict_rationale: str
-    mind_changers: list[str] = Field(min_length=1)
+    mind_changers: list[str]
     confidence: Literal["low", "medium", "high"]
     data_gaps: list[str]
 
@@ -61,8 +70,12 @@ def analyze_one(candidate: Candidate, bundle: EvidenceBundle) -> Analysis:
         system=SYSTEM,
         prompt=build_prompt(candidate, bundle),
         output_type=AnalysisOutput,
+        effort=config.ANALYSIS_EFFORT,
     )
-    validate_scores(output.scores)
+    scores = [RubricScore(**s.model_dump()) for s in output.scores]  # re-applies ge=0
+    validate_scores(scores)
+    if not output.mind_changers:
+        raise ValueError("analysis produced no mind_changers")
     citation_warnings = validate_citations(output, bundle)
     return Analysis(
         slug=candidate.slug,
@@ -73,7 +86,7 @@ def analyze_one(candidate: Candidate, bundle: EvidenceBundle) -> Analysis:
         market=output.market,
         risks=output.risks,
         open_questions=output.open_questions,
-        scores=output.scores,
+        scores=scores,
         verdict_rationale=output.verdict_rationale,
         mind_changers=output.mind_changers[:3],
         confidence=output.confidence,

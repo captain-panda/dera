@@ -85,3 +85,17 @@ the PASS/WATCH/MEET call itself from score bands + the fatal-risk cap.
 
 **Why:** A partner needs prose that explains the number, but the number-to-call mapping
 must not drift per startup. Splitting authorship this way keeps both.
+
+## D9 — Switched LLM provider: Anthropic → OpenAI (2026-07-08, after stages 1-3 were built)
+
+**Decision:** Replaced the Anthropic client with OpenAI: `gpt-5.1` (reasoning effort
+medium) for analysis, `gpt-5-mini` (effort low) for triage, via the Responses API's
+`responses.parse()` structured outputs. Supersedes the provider half of D2/D7.
+
+**Why:** Human call, made mid-build. The cost of the switch measures whether the
+provider boundary was actually thin: it touched `llm.py` (rewritten, still ~40 lines),
+model names in `config.py`, and one schema detail — OpenAI's strict structured-output
+mode rejects unsupported schema keywords, so the LLM-facing models lost their pydantic
+`Field` constraints and the equivalent checks now live in code (`validate_scores`),
+which is where the scoring contract already was. No stage boundary, prompt, or test
+of pipeline logic changed.

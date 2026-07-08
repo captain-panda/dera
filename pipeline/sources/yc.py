@@ -52,6 +52,7 @@ def triage(companies: list[dict], topic: str, limit: int) -> list[Candidate]:
         system="You are a precise startup-sourcing filter. Follow the rules exactly.",
         prompt=prompt,
         output_type=TriageResult,
+        effort=config.TRIAGE_EFFORT,
     )
 
     by_slug = {c["slug"]: c for c in active}

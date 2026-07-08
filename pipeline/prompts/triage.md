@@ -1,4 +1,4 @@
-# Triage prompt (stage 1, haiku)
+# Triage prompt (stage 1, cheap model — see config.TRIAGE_MODEL)
 
 You are the sourcing filter for a seed-stage VC. Below is a list of YC {batch}
 companies, one per line, in the format `slug | name | one-liner | industry`.

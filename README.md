@@ -12,7 +12,7 @@ are in [`runs/`](runs/) — you don't need to re-run anything to read the memos.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env          # add your ANTHROPIC_API_KEY
+cp .env.example .env          # add your OPENAI_API_KEY
 .venv/bin/python -m pipeline run "vertical AI workflows" --batch winter-2025 --limit 15
 ```
 
@@ -29,15 +29,15 @@ summary.md           # ranked table across the run
 Stages are independently re-runnable (`source | analyze | memo` subcommands) and
 cached on disk — re-analyzing never re-fetches, and deleting one analysis file and
 re-running `analyze` regenerates just that startup. Tests: `.venv/bin/python -m pytest`.
-A 15-company run costs roughly $1–2 in API usage (one haiku triage call + one
-sonnet analysis call per startup).
+A 15-company run costs roughly $1 in API usage (one gpt-5-mini triage call + one
+gpt-5.1 analysis call per startup; models are knobs in [config.py](pipeline/config.py)).
 
 ## How it works
 
 ```
 topic query ─▶ SOURCE ──────────────▶ ANALYZE ─────────────▶ MEMO
-  YC batch API (167 companies)        1 sonnet call/startup   pure templating, no LLM
-  → haiku triage vs topic+thesis      judged against          call = score bands +
+  YC batch API (167 companies)        1 LLM call/startup      pure templating, no LLM
+  → cheap LLM triage vs topic+thesis  judged against          call = score bands +
   → evidence per candidate:           thesis.md rubric,       fatal-risk cap, in code
     YC page (founders), website,      every claim cites       footnoted sources
     HN stories (traction)             an evidence id [En]     with URLs

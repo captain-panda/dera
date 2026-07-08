@@ -13,6 +13,9 @@ that reflective writing shouldn't be ghostwritten, and it wasn't.
 2. **Human scoping decisions.** The agent presented four decisions as options with
    trade-offs; I picked: Anthropic API, Python, YC batch + HN sourcing, and the
    vertical-AI-workflows thesis. These are D1–D3 in [decisions.md](decisions.md).
+   After stages 1–3 were built I reversed the provider choice to OpenAI (D9); the
+   switch cost one ~40-line file plus a schema tweak, which was the test of whether
+   the provider boundary was real.
 3. **Plan approved, then phased build.** Scaffold → sourcing → analysis → memos →
    tests, one commit per phase (see `git log`). The plan file went into the first
    commit, unedited, before any pipeline code existed.
