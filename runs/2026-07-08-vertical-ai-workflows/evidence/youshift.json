@@ -1,0 +1,35 @@
+{
+  "slug": "youshift",
+  "items": [
+    {
+      "id": "E1",
+      "kind": "yc_profile",
+      "url": "https://yc-oss.github.io/api/batches",
+      "fetched_at": "2026-07-08T09:01:16+00:00",
+      "title": "YC API record: YouShift",
+      "content": "The OS for hospital workforce management\n\nYouShift uses AI to automate hospital shift scheduling, replacing legacy software and eliminating the need for full-time schedulers. And scheduling is just the beginning — we're building the future of healthcare workforce management.\n\nBatch: Winter 2025 | Team size: 10 | Industry: B2B | Status: Active | Location: New York, NY, USA",
+      "meta": {}
+    },
+    {
+      "id": "E2",
+      "kind": "yc_page",
+      "url": "https://www.ycombinator.com/companies/youshift",
+      "fetched_at": "2026-07-08T09:01:16+00:00",
+      "title": "YC company page: YouShift",
+      "content": "YouShift: The OS for hospital workforce management | Y Combinator Open menu About What Happens at YC? Apply YC Interview Guide FAQ People YC Blog Companies Startup Directory Founder Directory Launch YC Library Partners Resources Startup School Newsletter Requests for Startups For Investors Verify Founders Hacker News Bookface Safe Find a Co-Founder Events Startup Jobs Log in Apply Home › Companies › YouShift YouShift The OS for hospital workforce management Y Combinator Logo Winter 2025 Active Artificial Intelligence Health Tech Healthcare HR Tech Operations Company Jobs 1 https://www.you-shift.com/ The OS for hospital workforce management YouShift uses AI to automate hospital shift scheduling, replacing legacy software and eliminating the need for full-time schedulers. And scheduling is just the beginning — we're building the future of healthcare workforce management. Active Founders Lucía Vives Martorell Founder Originally from Barcelona, I studied Biomedical Science at University College London and Harvard. I am the co-founder of YouShift, a SaaS platform that automates shift scheduling for hospitals, helping healthcare professionals achieve better work-life balance and reduce burnout. Lucía Vives Martorell Founder Originally from Barcelona, I studied Biomedical Science at University College London and Harvard. I am the co-founder of YouShift, a SaaS platform that automates shift scheduling for hospitals, helping healthcare professionals achieve better work-life balance and reduce burnout. Jota Chamorro Founder Cofounder at YouShift. Building the AI-native workforce OS for healthcare. Previously at Harvard CS Jota Chamorro Founder Cofounder at YouShift. Building the AI-native workforce OS for healthcare. Previously at Harvard CS Adolfo Roquero Gimenez Founder YouShift, automating shift-scheduling for hospitals Worked as a Software Engineer in Google Ads Infrastructure building the largest, low-latency and reliable mechanism to load and serve key-value data across Google Ads. Studied Computer Science at Harvard University graduating with honors. Adolfo Roquero Gimenez Founder YouShift, automating shift-scheduling for hospitals Worked as a Software Engineer in Google Ads Infrastructure building the largest, low-latency and reliable mechanism to load and serve key-value data across Google Ads. Studied Computer Science at Harvard University graduating with honors. Company Launches YouShift – AI-powered shift scheduling for healthcare See original launch post TL;DR Hospitals use complex, unintuitive scheduling software that still requires full-time administrators to manage it. Entire teams spend hours juggling shifts, fixing errors, and handling last-minute changes — leading to inefficiencies, staff dissatisfaction, and billions in lost productivity and resources. YouShift replaces manual work with AI-powered automation that creates fair, efficient, and compliant schedules. The Problem: Shift scheduling is a mess Most hospitals rely on manual scheduling processes and fragmented, unintuitive software platforms that don't integrate. Schedulers and physicians spend hours adjusting shifts and then manually transferring data between disconnected systems, wasting time, increasing errors, and creating inefficiencies. Bad scheduling impacts hospital efficiency, staff well-being, and patient care — a problem that healthcare simply can't afford. The Solution: AI scheduling that works for everyone Unlike traditional scheduling tools, we don’t just digitize spreadsheets — we replace them with an intelligent system that optimizes scheduling for both staff and hospitals. https://youtu.be/GgKVlw3L-GA Scheduling is just the beginning… We're not stopping at scheduling. Our vision is to build the all-in-one healthcare workforce management system — think Rippling for healthcare . This includes: Payroll & time tracking Credentialing & compliance Hiring, staffing analytics & workforce optimization The Backstory: Why we’re building this We’ve seen this problem firsthand — we all grew up seeing doctors in our family who have struggled with chaotic schedules, last-minute changes, and burnout. Hearing their frustrations made us realize how outdated the system is , and we knew technology could do better. While still undergrads at Harvard, we decided to team up and tackle this problem. Now, more than 1000 doctors across Europe and the US use YouShift to create their schedules. Our Ask We’re looking to connect with hospital leaders and medical teams struggling with scheduling. If you or someone in your network deals with scheduling challenges, let’s talk! We’d love to hear from you and see how YouShift can help. Reach out or introduce us — we’d greatly appreciate it! Jobs at YouShift View all jobs Customer Success Manager MX / CO / ES / Remote (MX; CO; ES) $15K - $35K Any (new grads ok) Apply Now › YouShift Founded: 2024 Batch: Winter 2025 Team Size: 10 Status: Active Location: New York City, NY Primary Partner: Tom Blomfield Footer Y Combinator Make something people want. Programs YC Program Startup School Work at a Startup Co-Founder Matching Resources Startup Directory Startup Library Investors Demo Day Safe Hacker News Launch YC YC Deals Company YC Blog Contact Press People Careers Privacy Policy Notice at Collection Security Terms of Use Twitter Twitter Facebook Facebook Instagram Instagram LinkedIn LinkedIn Youtube YouTube © 2026 Y Combinator",
+      "meta": {}
+    },
+    {
+      "id": "E3",
+      "kind": "website",
+      "url": "https://www.you-shift.com/",
+      "fetched_at": "2026-07-08T09:01:16+00:00",
+      "title": "Website homepage: YouShift",
+      "content": "Youshift tag. To begin the development, run `npm start` or `yarn start`. To create a production bundle, use `npm run build` or `yarn build`. -->",
+      "meta": {}
+    }
+  ],
+  "gaps": [
+    "No matching HN stories found (freshness falls back to YC launch date)"
+  ]
+}

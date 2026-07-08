@@ -99,3 +99,16 @@ mode rejects unsupported schema keywords, so the LLM-facing models lost their py
 `Field` constraints and the equivalent checks now live in code (`validate_scores`),
 which is where the scoring contract already was. No stage boundary, prompt, or test
 of pipeline logic changed.
+
+## D10 — Observation from the first full run: no PASS calls, and that's the funnel (2026-07-08)
+
+**Decision:** Ship the run as-is (7 MEET / 8 WATCH / 0 PASS across scores 50–81) rather
+than re-tuning the rubric to force a spread.
+
+**Why:** Triage already selects the 15 most thesis-fit companies out of 167, so the
+analyzed pool skews upward by construction — the "PASS" of this pipeline mostly happens
+at triage, invisibly. PASS at the memo stage is reserved for companies that look
+on-thesis in a one-liner but fall apart under evidence. Forcing a spread would make
+scores less honest, not more. Verified separately: all 15 analyses have zero dangling
+citations, and the dead-website candidate (careCycle) surfaced its gaps instead of
+hallucinating around them.

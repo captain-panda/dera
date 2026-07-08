@@ -1,0 +1,35 @@
+{
+  "slug": "openintake",
+  "items": [
+    {
+      "id": "E1",
+      "kind": "yc_profile",
+      "url": "https://yc-oss.github.io/api/batches",
+      "fetched_at": "2026-07-08T09:02:27+00:00",
+      "title": "YC API record: OpenIntake",
+      "content": "The AI Front Door For Law Firms\n\nOpenIntake boosts law firm revenue by converting callers into clients 24/7.\n\nBatch: Winter 2025 | Team size: 2 | Industry: B2B | Status: Active | Location: New York, NY, USA",
+      "meta": {}
+    },
+    {
+      "id": "E2",
+      "kind": "yc_page",
+      "url": "https://www.ycombinator.com/companies/openintake",
+      "fetched_at": "2026-07-08T09:02:27+00:00",
+      "title": "YC company page: OpenIntake",
+      "content": "OpenIntake: The AI Front Door For Law Firms | Y Combinator Open menu About What Happens at YC? Apply YC Interview Guide FAQ People YC Blog Companies Startup Directory Founder Directory Launch YC Library Partners Resources Startup School Newsletter Requests for Startups For Investors Verify Founders Hacker News Bookface Safe Find a Co-Founder Events Startup Jobs Log in Apply Home › Companies › OpenIntake OpenIntake The AI Front Door For Law Firms Y Combinator Logo Winter 2025 Active SaaS B2B Sales Legal LegalTech Company Jobs 0 https://www.openintake.ai/ The AI Front Door For Law Firms OpenIntake boosts law firm revenue by converting callers into clients 24/7. Active Founders Yash Sahota Founder Co-founder of OpenIntake, the AI front door for law firms. Before OpenIntake, I was a product security engineer at Slack and a consultant at McKinsey & Company. Cornell CS '20 Yash Sahota Founder Co-founder of OpenIntake, the AI front door for law firms. Before OpenIntake, I was a product security engineer at Slack and a consultant at McKinsey & Company. Cornell CS '20 Grayson Pike Founder Co-founder of OpenIntake, the AI front door for law firms.. Before OpenIntake, I was a consultant at McKinsey & Company and a back-end tech lead at a hedge fund. University of Texas at Austin class of '21 🤘 Grayson Pike Founder Co-founder of OpenIntake, the AI front door for law firms.. Before OpenIntake, I was a consultant at McKinsey & Company and a back-end tech lead at a hedge fund. University of Texas at Austin class of '21 🤘 Company Launches TripleZip - AI for Commercial Real Estate Accounting 📊 See original launch post TLDR: TripleZip automates complex accounting tasks for Commercial Real Estate firms, cutting admin costs and lowering legal risk. Demo: https://www.youtube.com/watch?v=epLN4pXpcTU ❌ The Problem: Expensive and error-prone accounting CRE firms pay $$$ for lawyers to manually extract data from their leases Then they pay $$$ for accountants to reconcile tenant accounts The whole process takes 3+ months & often has costly errors. We learned about the problem from our parents, who own commercial real estate in San Antonio, TX. After trying existing CRE accounting software, we found that the entire process relied on error-prone manual entry and expensive consulting services. ✅ Our Solution: Replace manual entry with AI TripleZip extracts data from leases with AI (more accurately than humans) TripleZip feeds that data into an accounting engine which reconciles accounts instantly Done in <1 day, 10X cheaper than hiring a consultant or service firm We’ve started by automating the most complex part of CRE accounting: Triple-net (NNN) reconciliation. This process accounts for up to 1/3 of the accounting effort for a large CRE firm and often results in expensive human errors and audits. By reducing the overhead costs of accounting and avoiding costly audits related to NNN reconciliations, we aim to improve our customer’s margins by as much as 25% percent. Our Team Grayson and Yash are close friends who have collaborated on software projects since they met in middle school. Since then, they have worked together as consultants at McKinsey & Company in New York. Most recently, Grayson was a back-end tech lead at a hedge fund and Yash was a security engineer at Slack while helping with his family’s commercial real estate business. Yash earned a B.S. and an M.Eng. in Computer Science from Cornell in 2020. Grayson earned a B.S. in Computer Science from the University of Texas at Austin in 2021. Our Ask Do you know someone who works in Commercial Real Estate? We’d love to meet them! Please reach out at founders@triplezip.ai Do you manage commercial real estate? We’d love to chat! Contact us at founders@triplezip.ai OpenIntake Founded: 2025 Batch: Winter 2025 Team Size: 2 Status: Active Location: New York City, NY Primary Partner: Harj Taggar Footer Y Combinator Make something people want. Programs YC Program Startup School Work at a Startup Co-Founder Matching Resources Startup Directory Startup Library Investors Demo Day Safe Hacker News Launch YC YC Deals Company YC Blog Contact Press People Careers Privacy Policy Notice at Collection Security Terms of Use Twitter Twitter Facebook Facebook Instagram Instagram LinkedIn LinkedIn Youtube YouTube © 2026 Y Combinator",
+      "meta": {}
+    },
+    {
+      "id": "E3",
+      "kind": "website",
+      "url": "https://www.openintake.ai/",
+      "fetched_at": "2026-07-08T09:02:27+00:00",
+      "title": "Website homepage: OpenIntake",
+      "content": "OpenIntake Voice AI",
+      "meta": {}
+    }
+  ],
+  "gaps": [
+    "No matching HN stories found (freshness falls back to YC launch date)"
+  ]
+}
